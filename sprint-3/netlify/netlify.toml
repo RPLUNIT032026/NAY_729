@@ -1,0 +1,15 @@
+[build]
+  command = "node build.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "functions"
+
+[[redirects]]
+  from = "/api.php"
+  to = "/.netlify/functions/parking-api"
+  status = 200
+  force = true
