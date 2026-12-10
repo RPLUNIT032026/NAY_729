@@ -61,4 +61,8 @@ Jalur seperti `public/api.php` dan `server/core.php` pada dokumen dan diagram di
 
 Lihat urutan dan penjelasan lengkap pada [galeri Sprint 2](./sprint-2/README.md).
 
+## 🚀 Roadmap & Progres Sprint
 
+- [x] **Sprint 1 — Analisis dan fondasi sistem.** Lima dokumen mencakup kebutuhan, rancangan sistem, UI/UX, estimasi Function Point dan contoh kode.
+- [x] **Sprint 2 — Pemodelan sistem.** Delapan diagram mendokumentasikan perilaku, data dan penempatan komponen.
+- [x] **Sprint 3 — Kode website dan panduan demo.** Folder ini berisi implementasi PHP/MySQL, aset antarmuka, peluncur simulasi latar dan skrip uji. [Buka Sprint 3](./sprint-3/README.md)
