@@ -25,10 +25,7 @@ flowchart TD
 
 ### A. Kendaraan masuk, keluar dan perbaikan
 
-1. Admin memulai simulasi dan memilih kecepatan. Setelah suatu kelompok kejadian diproses, rentang ke kelompok berikutnya adalah 3–7 detik (Lambat), 2–4 detik (Normal), atau 1–2 detik (Cepat).
-2. Pada saat jatuh tempo, `tick()` mencoba 1–3 kejadian. Untuk Masuk, mesin memilih petak kosong dan menghasilkan pelat simulasi. Untuk Keluar, mesin memilih petak terisi.
-3. Saat simulasi dijeda, admin bisa memilih **Isi slot** atau **Keluarkan kendaraan**. Saat petak kosong dan seluruh area bebas dari perbaikan lain, admin juga dapat memilih **Mulai perbaikan**. Perbaikan otomatis dijadwalkan pada rentang 20–30 menit selama simulasi aktif.
-4. Perbaikan berlangsung 5–7 menit. Pada pemanggilan `tick()` setelah tenggat, petak kembali kosong dan kejadian **Selesai** tercatat, termasuk saat simulasi dijeda. **Reset** menghentikan simulasi dan mencatat **Reset** untuk setiap slot yang sebelumnya terisi atau dalam perbaikan.
+
 
 ### B. Pemantauan denah dan laporan
 
