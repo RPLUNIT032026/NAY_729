@@ -2,7 +2,7 @@
 
 # 🎨 Rancangan UI/UX — Smart Parking Digital Twin Kampus
 
-## 1. 
+## 1. Prinsip Antarmuka
 
 - **Denah sebagai halaman awal.** Pengunjung melihat empat kartu ringkasan dan petak parkir dengan tombol Login Admin di header. Pada layar admin, kontrol simulasi serta aktivitas terbaru melengkapi denah yang sama.
 - **Kode dan simbol mendampingi warna.** Setiap petak memiliki kode. Petak terisi memiliki ikon kendaraan dan petak perbaikan menampilkan kunci pas. Mengetuk petak membuka detail. Informasi pelat dan waktu masuk ditampilkan pada sesi admin.
