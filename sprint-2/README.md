@@ -26,9 +26,7 @@ Denah publik hanya menampilkan informasi slot. Data kendaraan dan laporan dikiri
 
 ![Context Diagram — Batas aplikasi dan pertukaran data dengan pengunjung, pemohon, admin dan admin utama.](./context-diagram.png)
 
-### 2. Use Case Diagram
 
-Pengunjung dapat memantau slot. Pemohon mendaftar dan memeriksa hasil. Pada instalasi lokal tanpa pemilik, Login Admin menawarkan Register Perdana. Pendaftar berikutnya memilih Register dan menunggu keputusan pemilik. Admin aktif mengelola simulasi dan membaca laporan. Admin utama mewarisi kemampuan admin dan meninjau pendaftaran. Pemasangan akun perdana merupakan tindakan lokal sekali per basis data.
 
 ![Use Case Diagram — Tujuan pengguna dan tindakan khusus admin utama.](./use-case-diagram.png)
 
