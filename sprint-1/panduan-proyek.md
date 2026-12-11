@@ -9,6 +9,11 @@
 
 ## 1. Latar Belakang & Tujuan
 
+Pengendara yang datang ke kampus perlu mengetahui area motor atau mobil yang masih tersedia. Di sisi pengelola, jumlah petak kosong saat ini menjawab pertanyaan yang berbeda dari jumlah kendaraan yang masuk sepanjang hari. Karena itu aplikasi menyediakan denah untuk keadaan terkini dan laporan kejadian per tanggal.
+
+1. Menampilkan kapasitas, okupansi dan identitas petak sehingga pengunjung dapat memilih area parkir.
+2. Memungkinkan admin mendemonstrasikan kendaraan masuk, keluar dan perbaikan, secara otomatis maupun melalui detail petak.
+3. Menelusuri riwayat harian langsung di website dan mengunduh data untuk tanggal yang sama.
 
 ## 2. Ruang Lingkup Proyek
 
