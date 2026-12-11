@@ -1,4 +1,4 @@
-
+<p align="center"><img src="./sprint-3/public/assets/smart-parking.gif" width="100%" alt="Smart Parking Digital Twin Kampus, Universitas Samudra. Simulasi 10 slot mobil dan 10 slot motor."></p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Mode-Simulasi%20web-0e765d?style=flat-square" alt="Simulasi web">
