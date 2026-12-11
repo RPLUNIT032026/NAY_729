@@ -22,7 +22,15 @@ Pengendara yang datang ke kampus perlu mengetahui area motor atau mobil yang mas
 | ✅ Dalam lingkup | 20 petak, denah responsif, status perbaikan, simulasi dan kontrol admin. Akun perdana lokal, pendaftaran anggota, persetujuan dan pemberitahuan melalui website. Data kendaraan, laporan WIB dan dua pilihan ekspor CSV. |
 | Di luar lingkup versi ini | Pembacaan perangkat fisik, simulasi mikrokontroler Wokwi, pengenalan pelat dari kamera, pembayaran parkir dan kendali palang. Pelat yang tampil dibuat oleh mesin simulasi. |
 
+## 3. Aktor & Hak Akses
 
+| Aktor | Login? | Hak Akses Utama |
+| --- | --- | --- |
+| Pengunjung | Tidak | Membaca denah, jenis dan status petak, jumlah kendaraan, serta okupansi. |
+| Pemohon admin | Sesi pemohon | Mengirim username, email, password dan konfirmasi. Melihat status permohonan miliknya. |
+| Pengelola instalasi lokal | Sebelum akun pertama | Memilih Register Perdana pada Login Admin dan membuat satu admin utama di laptop Laragon. |
+| Admin aktif | Ya | Mengoperasikan simulasi, melihat data kendaraan, memilih tanggal laporan dan mengunduh CSV. |
+| Admin utama | Ya | Seluruh hak admin aktif serta menu Permintaan Admin untuk menyetujui atau menolak pemohon. |
 
 ## 4. Roadmap Sprint & Pembagian Tugas
 
