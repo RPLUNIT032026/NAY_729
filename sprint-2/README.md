@@ -1,6 +1,6 @@
 > [⬅️ Kembali ke README Utama](../README.md) &nbsp;|&nbsp; [📘 Dokumen Sprint 1](../sprint-1/panduan-proyek.md) &nbsp;|&nbsp; [💻 Implementasi Sprint 3](../sprint-3/README.md)
 
-# 🖼️ Sprint 2 — Galeri 8 
+# 🖼️ Sprint 2 — Galeri 8 Diagram Pemodelan Sistem
 
 > [!NOTE]
 > Diagram mendokumentasikan Smart Parking Digital Twin Kampus versi PHP/MySQL. Contoh alur manual menggunakan petak mobil C-01. Hasil pembacaan denah dan laporan mengikuti transaksi pada basis data yang sama.
