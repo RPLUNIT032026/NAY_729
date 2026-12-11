@@ -1,8 +1,6 @@
 > [⬅️ 1. Panduan Proyek](./panduan-proyek.md) &nbsp;|&nbsp; [🏠 README](../README.md) &nbsp;|&nbsp; [3. Rancangan UI/UX ➡️](./rancangan-ui-ux.md)
 
-# ⚙️ Rancangan Sistem — Smart Parking Digital Twin Kampus
 
-## 1. Alur Arsitektur Simulasi (4 Lapisan Logis)
 
 ```mermaid
 flowchart TD
