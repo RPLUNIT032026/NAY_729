@@ -4,7 +4,9 @@
 
 ## 1. Prinsip Antarmuka
 
-
+- **Denah sebagai halaman awal.** Pengunjung melihat empat kartu ringkasan dan petak parkir dengan tombol Login Admin di header. Pada layar admin, kontrol simulasi serta aktivitas terbaru melengkapi denah yang sama.
+- **Kode dan simbol mendampingi warna.** Setiap petak memiliki kode. Petak terisi memiliki ikon kendaraan dan petak perbaikan menampilkan kunci pas. Mengetuk petak membuka detail. Informasi pelat dan waktu masuk ditampilkan pada sesi admin.
+- **Responsif untuk ponsel.** Petak ditambatkan ke koordinat persentase pada gambar kampus. Teks Terisi, Kosong dan Perbaikan dapat turun baris di dalam kartu. Pengguna dapat menggeser tabel lebar atau grafik secara horizontal. Label jam 00–23 berada di bawah pasangan batang masuk dan keluar.
 
 ## 2. Daftar Halaman Aplikasi
 
