@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Parking Digital Twin Kampus</title>
+  <link rel="icon" type="image/png" href="assets/logo-unsam.png">
+  <link rel="stylesheet" href="style.css?v=denah3">
+</head>
+<body class="public-view pending">
+  <header class="topbar">
+    <img class="brand-mark" src="assets/logo-unsam.png" alt="" style="border-radius:50%;object-fit:contain;flex-shrink:0">
+    <div class="brand-copy"><strong>Smart Parking Digital Twin Kampus</strong><span>Universitas Samudra · Langsa</span></div>
+    <div class="top-actions"><span class="online" id="connection">Menghubungkan…</span><span id="clock"></span>
+    <button class="admin-btn" id="adminBtn">Login Admin</button></div>
+  </header>
+
+  <aside class="sidebar">
+    <nav>
+      <button class="nav-item active" data-page="beranda" aria-label="Beranda"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M4 10 12 3l8 7v10H5V10" fill="#50ce8f" stroke="#066649"/><path d="m2 11 10-9 10 9" stroke="#065a44"/><path d="M10 20v-6h4v6" fill="white" stroke="#066649"/></svg> <span>Beranda</span></button>
+      <button class="nav-item" data-page="kendaraan" aria-label="Data Kendaraan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="m4 11 2-6q.4-1 2-1h8q1.6 0 2 1l2 6" fill="#cde9ff" stroke="#123e83"/><path d="M4 11h16q2 0 2 3v4H2v-4q0-3 2-3Z" fill="#1275c8" stroke="#124282"/><path d="M4 19v1m16-1v1" stroke="#123e83" stroke-width="3"/><path d="M5 14h2m10 0h2" stroke="white"/></svg> <span>Data Kendaraan</span></button>
+      <button class="nav-item" data-page="laporan" aria-label="Laporan"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M5 2h10l5 5v15H5z" fill="#f3fcf9" stroke="#06665e"/><path d="M15 2v6h5" stroke="#06665e"/><path d="M8 18v-3m4 3v-5" stroke="#20af81" stroke-width="2.6"/><path d="M16 18v-8" stroke="#eeb619" stroke-width="2.6"/></svg> <span>Laporan</span></button>
+    <button class="nav-item" id="requestsNav" data-page="requests" hidden aria-label="Permintaan Admin"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><circle cx="10" cy="7" r="4.3" fill="#3bc58a" stroke="#076348"/><path d="M2 21v-2a8 8 0 0 1 16 0v2z" fill="#37ba83" stroke="#076348"/><circle cx="17.5" cy="17.5" r="5" fill="#ffd24a" stroke="#076348"/><path d="m15.4 17.5 1.4 1.4 2.7-3" stroke="#076348"/></svg> <span>Permintaan Admin</span></button>
+    </nav>
+    <div class="campus-brand"><img class="campus-seal" src="assets/logo-unsam.png" alt="" style="border-radius:50%;object-fit:contain;flex-shrink:0"><strong>Universitas Samudra</strong><small>Smart Campus, Smart Future</small></div>
+  </aside>
+
+  <main class="main">
+    <section id="page-beranda" class="page active">
+      <div id="registrationNotice" role="status" aria-live="polite" hidden></div>
+      <div class="page-heading"><div><h1>Beranda</h1><p>Monitoring parkir kampus melalui simulasi digital twin.</p></div>
+        <div class="sim-controls"><button class="btn primary" id="startBtn">▶ Mulai Simulasi</button><button class="btn" id="pauseBtn">Ⅱ Jeda</button><button class="btn danger" id="resetBtn">↻ Reset</button></div>
+      </div>
+      <div class="speed-row"><span>Kecepatan simulasi</span><button class="speed active" data-speed="slow">Lambat</button><button class="speed" data-speed="normal">Normal</button><button class="speed" data-speed="fast">Cepat</button><span id="simState" class="state-pill">Belum dimulai</span></div>
+      <div class="stats-grid">
+        <article class="stat-card"><div class="stat-icon blue">🚗</div><div><span>Total Slot Mobil</span><strong id="carTotal">10</strong><small class="slot-counts"><span><b id="carOccupied">0</b> Terisi</span> <span><b id="carEmpty">10</b> Kosong</span> <span><b id="carRepair">0</b> Perbaikan</span></small></div></article>
+        <article class="stat-card"><div class="stat-icon green">🏍</div><div><span>Total Slot Motor</span><strong id="motorTotal">10</strong><small class="slot-counts"><span><b id="motorOccupied">0</b> Terisi</span> <span><b id="motorEmpty">10</b> Kosong</span> <span><b id="motorRepair">0</b> Perbaikan</span></small></div></article>
+        <article class="stat-card"><div class="stat-icon purple">P</div><div><span>Total Kendaraan</span><strong id="vehicleTotal">0</strong><small>Mobil: <b id="carNow">0</b>　|　Motor: <b id="motorNow">0</b></small></div></article>
+        <article class="stat-card"><div class="stat-icon teal">◔</div><div><span>Tingkat Okupansi</span><strong><span id="occupancy">0</span>%</strong><small id="occupancyText">0 / 20 slot terisi</small></div></article>
+      </div>
+      <div class="dashboard-grid">
+        <div class="map-panel"><div class="panel-heading"><h2>Denah Parkir Kampus</h2></div><div id="mapHome" class="campus-map"></div><div class="legend"><span><i class="legend-empty"></i> Slot kosong</span><span><i class="legend-full"></i> Slot terisi</span><span>🟠 Dalam perbaikan</span><span>🏍 Area motor</span><span>🚗 Area mobil</span></div></div>
+        <aside class="right-stack">
+          <div class="panel"><div class="panel-heading"><h2>Aktivitas Terbaru</h2><button class="text-btn" data-goto="kendaraan">Lihat semua</button></div><div id="recentActivity" class="activity-list"><p class="muted">Belum ada aktivitas simulasi.</p></div></div>
+          <div class="panel"><h2>Statistik Penggunaan</h2><div class="mini-metrics"><div><span>Masuk hari ini</span><strong id="entriesToday">0</strong></div><div><span>Keluar hari ini</span><strong id="exitsToday">0</strong></div></div><div class="bar-chart" id="miniChart"></div><small class="muted">Aktivitas kendaraan per jam hari ini (WIB).</small></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="page-kendaraan" class="page">
+      <div class="page-heading"><div><h1>Data Kendaraan</h1><p>Data kendaraan yang sedang parkir dan riwayat masuk/keluar simulasi.</p></div><button class="btn" id="refreshTable">↻ Refresh</button></div>
+      <div class="panel table-panel">
+        <div class="toolbar-row"><div class="tabs"><button class="tab active" data-tab="all">Semua Kendaraan</button><button class="tab" data-tab="in">Kendaraan Masuk</button><button class="tab" data-tab="out">Kendaraan Keluar</button></div>
+          <div class="filters"><input id="searchPlate" type="search" placeholder="Cari plat / kode slot..."><select id="typeFilter"><option value="all">Semua Jenis</option><option value="Mobil">Mobil</option><option value="Motor">Motor</option></select><button class="btn" id="clearSearch">Bersihkan</button></div></div>
+        <div class="table-wrap"><table><thead id="vehicleHead"></thead><tbody id="vehicleBody"></tbody></table></div><div class="table-footer"><span id="tableCount">0 data</span><span class="muted">Riwayat menampilkan hingga 200 kejadian terbaru. Semua kendaraan masuk dapat dilihat di menu Laporan.</span></div>
+      </div>
+    </section>
+
+    <section id="page-requests" class="page">
+      <div class="page-heading"><h1>Permintaan Admin</h1></div>
+      <div class="panel"><div id="requestsList"></div></div>
+    </section>
+    <section id="page-laporan" class="page">
+      <div class="page-heading"><div><h1>Laporan</h1><p>Ringkasan kejadian menurut tanggal (WIB).</p></div><label>Tanggal laporan <input type="date" id="reportDate"></label><button class="btn" id="exportBtn">Unduh semua kejadian (CSV)</button></div>
+      <div class="stats-grid report-stats">
+        <article class="stat-card"><div class="stat-icon green">↘</div><div><span>Total Kendaraan Masuk</span><strong id="reportEntries">0</strong><small>Tanggal terpilih</small></div></article>
+        <article class="stat-card"><div class="stat-icon red">↗</div><div><span>Total Kendaraan Keluar</span><strong id="reportExits">0</strong><small>Tanggal terpilih</small></div></article>
+        <article class="stat-card"><div class="stat-icon blue">◔</div><div><span>Perbaikan Dimulai</span><strong id="reportOccupancy">0</strong><small>Tanggal terpilih</small></div></article>
+        <article class="stat-card"><div class="stat-icon purple">★</div><div><span>Slot Terpopuler</span><strong id="popularSlot">—</strong><small id="popularCount">0 kali digunakan</small></div></article>
+      </div>
+      <section class="panel" aria-labelledby="entryTitle">
+        <div class="page-heading"><h2 id="entryTitle">Riwayat Kendaraan Masuk</h2><button class="btn" id="entryCsv">Unduh kendaraan masuk (CSV)</button></div>
+        <div class="table-wrap"><table><thead><tr><th>No.</th><th>Waktu masuk (WIB)</th><th>Nomor pelat</th><th>Jenis</th><th>Slot</th></tr></thead><tbody id="entryRows"></tbody></table></div>
+        <div class="table-footer"><span id="entryCount" aria-live="polite"></span><div><button class="btn" id="entryPrev" disabled>Sebelumnya</button> <button class="btn" id="entryNext" disabled>Berikutnya</button></div></div>
+      </section>
+      <div class="report-grid"><div class="panel"><h2>Kendaraan per Jam · 00–23 WIB</h2><div class="hour-scroll" tabindex="0" role="region" aria-label="Grafik kendaraan per jam (WIB)"><svg id="eventChart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 220" role="img" aria-label="Jumlah kendaraan masuk dan keluar tiap jam WIB"></svg></div><div class="chart-legend"><span>■ Masuk</span><span>■ Keluar</span></div></div><div class="panel"><h2>Rekap per Jenis</h2><table><thead><tr><th>Jenis</th><th>Masuk</th><th>Keluar</th></tr></thead><tbody id="reportTypes"></tbody></table></div></div>
+      <div class="panel"><h2>Slot Paling Sering Digunakan</h2><div class="table-wrap"><table><thead><tr><th>Kode Slot</th><th>Jenis</th><th>Jumlah Penggunaan</th></tr></thead><tbody id="popularBody"></tbody></table></div></div>
+    </section>
+  </main>
+
+  <div id="slotModal" class="modal-backdrop hidden"><div class="modal"><button class="modal-close" id="closeModal">×</button><div id="modalContent"></div><div id="slotActions"></div></div></div>
+  <dialog id="auth"><form id="authForm"><button type="button" class="modal-close" id="authClose" aria-label="Tutup">×</button>
+    <h2 id="authTitle">Login Admin</h2><label class="reg">Username<input name="username" maxlength="60" autocomplete="username"></label>
+    <label>Alamat email<input type="email" name="email" required autocomplete="email"></label>
+    <label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+    <label class="reg">Konfirmasi password<input type="password" name="confirm" autocomplete="new-password"></label>
+    <p id="authMessage" role="status"></p><button class="btn primary" id="authSubmit">Login</button>
+    <button class="text-btn" type="submit" id="checkRegistration">Cek status pendaftaran</button>
+    <button class="text-btn" type="button" id="authToggle" hidden>Register</button></form></dialog>
+  <div id="serviceError" role="status" hidden></div><div id="toast" class="toast hidden"></div>
+  <script src="app.js?v=denah3"></script>
+</body>
+</html>
