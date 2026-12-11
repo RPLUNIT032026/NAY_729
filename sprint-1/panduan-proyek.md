@@ -1,6 +1,6 @@
 > [⬅️ Kembali ke README Utama](../README.md) &nbsp;|&nbsp; [2. Rancangan Sistem ➡️](./rancangan-sistem.md) &nbsp;|&nbsp; [🖼️ Galeri Sprint 2](../sprint-2/README.md)
 
-
+# 📘 Panduan Proyek — Smart Parking Digital Twin Kampus
 
 ![Smart Parking Digital Twin Kampus — dokumentasi analisis dan pemodelan Sprint 1–2](../assets/banner.png)
 
